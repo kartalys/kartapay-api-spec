@@ -274,12 +274,14 @@
                             "pending",
                             "canceled",
                             "submitted",
+                            "processing",
                             "authorized",
                             "subscribed",
                             "approved",
                             "captured",
                             "failed",
-                            "completed"
+                            "completed",
+                            "late"
                           ]
                         },
                         "captured": {
@@ -608,6 +610,18 @@
                         "completedAt": {
                           "type": "string",
                           "description": "Time at which the payment was completed."
+                        },
+                        "processingAt": {
+                          "type": "string",
+                          "description": "Time at which the payment request was sent to the provider."
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "description": "Time after which a processing payment fails if the provider has not answered."
+                        },
+                        "lateAt": {
+                          "type": "string",
+                          "description": "Time at which the provider debited the payer after the payment had failed or been canceled."
                         }
                       },
                       "required": [
@@ -722,12 +736,14 @@
                               "pending",
                               "canceled",
                               "submitted",
+                              "processing",
                               "authorized",
                               "subscribed",
                               "approved",
                               "captured",
                               "failed",
-                              "completed"
+                              "completed",
+                              "late"
                             ]
                           },
                           "captured": {
@@ -1056,6 +1072,18 @@
                           "completedAt": {
                             "type": "string",
                             "description": "Time at which the payment was completed."
+                          },
+                          "processingAt": {
+                            "type": "string",
+                            "description": "Time at which the payment request was sent to the provider."
+                          },
+                          "expiresAt": {
+                            "type": "string",
+                            "description": "Time after which a processing payment fails if the provider has not answered."
+                          },
+                          "lateAt": {
+                            "type": "string",
+                            "description": "Time at which the provider debited the payer after the payment had failed or been canceled."
                           }
                         },
                         "required": [
@@ -1152,12 +1180,14 @@
                         "pending",
                         "canceled",
                         "submitted",
+                        "processing",
                         "authorized",
                         "subscribed",
                         "approved",
                         "captured",
                         "failed",
-                        "completed"
+                        "completed",
+                        "late"
                       ]
                     },
                     "captured": {
@@ -1486,6 +1516,18 @@
                     "completedAt": {
                       "type": "string",
                       "description": "Time at which the payment was completed."
+                    },
+                    "processingAt": {
+                      "type": "string",
+                      "description": "Time at which the payment request was sent to the provider."
+                    },
+                    "expiresAt": {
+                      "type": "string",
+                      "description": "Time after which a processing payment fails if the provider has not answered."
+                    },
+                    "lateAt": {
+                      "type": "string",
+                      "description": "Time at which the provider debited the payer after the payment had failed or been canceled."
                     }
                   },
                   "required": [
@@ -1569,12 +1611,14 @@
                             "pending",
                             "canceled",
                             "submitted",
+                            "processing",
                             "authorized",
                             "subscribed",
                             "approved",
                             "captured",
                             "failed",
-                            "completed"
+                            "completed",
+                            "late"
                           ]
                         },
                         "captured": {
@@ -1903,6 +1947,18 @@
                         "completedAt": {
                           "type": "string",
                           "description": "Time at which the payment was completed."
+                        },
+                        "processingAt": {
+                          "type": "string",
+                          "description": "Time at which the payment request was sent to the provider."
+                        },
+                        "expiresAt": {
+                          "type": "string",
+                          "description": "Time after which a processing payment fails if the provider has not answered."
+                        },
+                        "lateAt": {
+                          "type": "string",
+                          "description": "Time at which the provider debited the payer after the payment had failed or been canceled."
                         }
                       },
                       "required": [
