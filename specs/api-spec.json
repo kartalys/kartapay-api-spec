@@ -199,7 +199,7 @@
                   },
                   "clientId": {
                     "type": "string",
-                    "description": "A unique string to reference the payment. This can be an order ID, or similar, and can be used to reconcile the payment with your internal systems."
+                    "description": "A unique string to reference the payment. This can be an order ID, or similar, and can be used to reconcile the payment with your internal systems.\n\nIt is also an idempotency key, unique per merchant and for good. Sending a clientId already used by one of your payments creates no new payment:\n- with the same type and total (amount and currency), the existing payment is returned with a 201 and the header `Idempotent-Replayed: true`, so a request can be retried safely;\n- with a different type or total, the request is refused with a 409.\n\nUse a new clientId for each payment, including a new attempt after a canceled or failed one. A UUID (v4 or v7) is a good choice."
                   },
                   "clientNote": {
                     "type": "string",
@@ -631,6 +631,17 @@
                   }
                 }
               }
+            },
+            "headers": {
+              "Idempotent-Replayed": {
+                "description": "Present with the value true when the clientId was already used and the existing payment is returned.",
+                "schema": {
+                  "type": "string",
+                  "enum": [
+                    "true"
+                  ]
+                }
+              }
             }
           },
           "400": {
@@ -641,6 +652,9 @@
           },
           "403": {
             "description": "Forbidden"
+          },
+          "409": {
+            "description": "Conflict. The clientId is already used by a payment with a different type or total."
           },
           "500": {
             "description": "Internal Server Error"
